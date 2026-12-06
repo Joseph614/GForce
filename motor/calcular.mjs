@@ -45,7 +45,7 @@ if (faltan.length) {
   await salidaCi('ok', 'false');
   const hoy = new Date().toISOString().slice(0, 10);
   if (enviar && previo?.ultimoErrore !== hoy) {
-    await enviarTelegram(`⚠️ Indicatore: dati non disponibili per ${faltan.join(', ')}. L'app mostra l'ultimo calcolo valido.`);
+    await enviarTelegram(`⚠️ GForce: dati non disponibili per ${faltan.join(', ')}. L'app mostra l'ultimo calcolo valido.`);
     await mkdir(join(raiz, 'estado'), { recursive: true });
     await writeFile(archivoEstado, JSON.stringify({ ...(previo || {}), ultimoErrore: hoy }, null, 1));
   }

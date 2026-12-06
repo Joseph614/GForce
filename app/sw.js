@@ -1,5 +1,5 @@
 // Service worker: prima la rete (dati sempre freschi), la cache solo se si è offline.
-const CACHE = 'forza-v1';
+const CACHE = 'gforce-v1';
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', (e) => {

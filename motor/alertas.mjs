@@ -90,7 +90,7 @@ export function detectarAlertas(res, previo, reglas, ahora = new Date()) {
     const byA = Object.fromEntries((activos?.instrumentos || []).map((x) => [x.id, x]));
     const classificaA = (activos?.ranking || []).map((id) => `${id} ${s(byA[id].fuerza)}`).join(' · ');
     const top = segnali.slice(0, 4);
-    mensajes.push(`☀️ <b>Riepilogo del ${dia.split('-').reverse().join('/')}</b>\nForza valute: ${classifica}\nForza asset: ${classificaA}\n\nSegnali con vantaggio storico:\n${top.length ? top.map((o) => lineaSegnale(o, H)).join('\n') : 'nessuno oggi: nessuna situazione con un vantaggio storico chiaro'}`);
+    mensajes.push(`☀️ <b>GForce · Riepilogo del ${dia.split('-').reverse().join('/')}</b>\nForza valute: ${classifica}\nForza asset: ${classificaA}\n\nSegnali con vantaggio storico:\n${top.length ? top.map((o) => lineaSegnale(o, H)).join('\n') : 'nessuno oggi: nessuna situazione con un vantaggio storico chiaro'}`);
   }
 
   // Limpieza: claves de mas de 15 dias
@@ -99,5 +99,5 @@ export function detectarAlertas(res, previo, reglas, ahora = new Date()) {
 }
 
 export function pie(urlApp) {
-  return `\n\n<i>Analisi automatica, non è un consiglio di investimento.</i>${urlApp ? `\n<a href="${urlApp}">Apri l'app</a>` : ''}`;
+  return `\n\n<i>GForce · analisi automatica, non è un consiglio di investimento.</i>${urlApp ? `\n<a href="${urlApp}">Apri GForce</a>` : ''}`;
 }

@@ -1,6 +1,6 @@
 # Motore dell'indicatore: ogni 30 minuti scarica i dati, ricalcola, pubblica l'app
 # su GitHub Pages e manda gli avvisi su Telegram. Gira sui server di GitHub (PC spento).
-name: Motore Forza
+name: Motore GForce
 
 on:
   schedule:

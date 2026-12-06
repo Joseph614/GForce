@@ -1,4 +1,4 @@
-# Indicador de Fuerza
+# GForce · Indicador de Fuerza
 
 App personal (interfaz en italiano) que mide la fuerza de las 8 divisas principales, a partir de sus futuros frente al dólar,
 y de 9 activos (BTC, XAU, US100, SP500, JP225, BRENT, WHEAT, DAX, USD). Combina RSI, Momentum, MACD, posición en rango y COT report,
@@ -30,7 +30,7 @@ recalcula, publica la app en GitHub Pages y manda las alertas por Telegram.
    ```
    Muestra tu `chat_id`.
 5. Settings → Secrets and variables → Actions → crea `TELEGRAM_TOKEN` y `TELEGRAM_CHAT_ID`.
-6. Pestaña Actions → "Motore Forza" → Run workflow. La app queda en `https://TU_USUARIO.github.io/GForce/`.
+6. Pestaña Actions → "Motore GForce" → Run workflow. La app queda en `https://TU_USUARIO.github.io/GForce/`.
    En el teléfono: ábrela y elige "Añadir a pantalla de inicio".
 
 ## Carpetas
