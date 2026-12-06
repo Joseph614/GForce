@@ -1,0 +1,196 @@
+{
+  "_nota": "Este archivo es TUYO. Aqui se deciden los mercados, colores, pesos, umbrales y alertas. El codigo solo lee estos valores.",
+  "ventana_grafico_dias": 56,
+  "zona_horaria": "Europe/Rome",
+  "parametros": {
+    "rsi_periodo": 14,
+    "rsi_escala": 25,
+    "momentum_periodo": 10,
+    "macd_rapida": 12,
+    "macd_lenta": 26,
+    "macd_senal": 9,
+    "posicion_periodo": 20,
+    "normalizacion_dias": 120,
+    "cot_semanas_indice": 52,
+    "cot_dias_publicacion": 3,
+    "intensidad_final": 2.2,
+    "escala_final": 2,
+    "nivel_extremo_fraccion": 0.85,
+    "_nota": "escala_final es la escala por defecto; cada panel puede tener su propia escala (como en MetaTrader: Force 1.8653, Force 2.0 2.09). nivel_extremo_fraccion: zona extrema = esa fraccion de la escala del panel."
+  },
+  "pesos": {
+    "posicion": 0.3,
+    "rsi": 0.2,
+    "macd": 0.2,
+    "momentum": 0.15,
+    "cot": 0.15
+  },
+  "oportunidades": {
+    "_nota": "Umbrales en multiplos de la escala del panel. Senal solo si en el pasado, en situaciones iguales, una direccion gano al menos umbral_ventaja de las veces con casos_minimos casos.",
+    "diferencial_fuerte": 1.4,
+    "diferencial_extremo": 1.75,
+    "activo_fuerte": 0.8,
+    "activo_extremo": 0.95,
+    "retroceso_salida": 0.15,
+    "horizonte_dias": 10,
+    "horizontes": [
+      5,
+      10,
+      20
+    ],
+    "umbral_ventaja": 0.55,
+    "casos_minimos": 100
+  },
+  "alertas": {
+    "zona_extrema": true,
+    "cambio_lider": true,
+    "segnale_nuevo": true,
+    "segnale_repetir_tras_dias": 3,
+    "cot_nuevo": true,
+    "resumen_diario_hora": "07:30",
+    "resumen_solo_dias_laborables": true
+  },
+  "paneles": [
+    {
+      "id": "divisas",
+      "titulo": "Force · valute",
+      "modo": "cesta",
+      "_modo": "cesta = cada divisa medida contra las otras 7 usando su futuro frente al dolar",
+      "escala": 1.8653,
+      "instrumentos": [
+        {
+          "id": "EUR",
+          "nombre": "Euro",
+          "yahoo": "6E=F",
+          "cot": "099741",
+          "color": "#3ddc84"
+        },
+        {
+          "id": "GBP",
+          "nombre": "Sterlina",
+          "yahoo": "6B=F",
+          "cot": "096742",
+          "color": "#ffb547"
+        },
+        {
+          "id": "AUD",
+          "nombre": "Dollaro australiano",
+          "yahoo": "6A=F",
+          "cot": "232741",
+          "color": "#e0703f"
+        },
+        {
+          "id": "NZD",
+          "nombre": "Dollaro neozelandese",
+          "yahoo": "6N=F",
+          "cot": "112741",
+          "color": "#ff6b81"
+        },
+        {
+          "id": "CAD",
+          "nombre": "Dollaro canadese",
+          "yahoo": "6C=F",
+          "cot": "090741",
+          "color": "#5b7bff"
+        },
+        {
+          "id": "CHF",
+          "nombre": "Franco svizzero",
+          "yahoo": "6S=F",
+          "cot": "092741",
+          "color": "#e07bff"
+        },
+        {
+          "id": "JPY",
+          "nombre": "Yen giapponese",
+          "yahoo": "6J=F",
+          "cot": "097741",
+          "color": "#ffb3dd"
+        },
+        {
+          "id": "USD",
+          "nombre": "Dollaro USA",
+          "yahoo": null,
+          "cot": "098662",
+          "color": "#f2f2f7"
+        }
+      ]
+    },
+    {
+      "id": "activos",
+      "titulo": "Force 2.0 · asset",
+      "modo": "individual",
+      "_modo": "individual = cada activo medido sobre su propio precio en dolares",
+      "escala": 2.09,
+      "instrumentos": [
+        {
+          "id": "BTC",
+          "nombre": "Bitcoin",
+          "yahoo": "BTC-USD",
+          "cot": "133741",
+          "color": "#ff9a3c"
+        },
+        {
+          "id": "XAU",
+          "nombre": "Oro",
+          "yahoo": "GC=F",
+          "cot": "088691",
+          "color": "#4ade80"
+        },
+        {
+          "id": "US100",
+          "nombre": "Nasdaq 100",
+          "yahoo": "NQ=F",
+          "cot": "209742",
+          "color": "#e0703f"
+        },
+        {
+          "id": "SP500",
+          "nombre": "S&P 500",
+          "yahoo": "ES=F",
+          "cot": "13874A",
+          "color": "#ff6b81"
+        },
+        {
+          "id": "JP225",
+          "nombre": "Nikkei 225",
+          "yahoo": "NIY=F",
+          "cot": "240743",
+          "color": "#5b7bff"
+        },
+        {
+          "id": "BRENT",
+          "nombre": "Petrolio Brent",
+          "yahoo": "BZ=F",
+          "cot": "06765T",
+          "color": "#c9a3ff"
+        },
+        {
+          "id": "WHEAT",
+          "nombre": "Grano",
+          "yahoo": "ZW=F",
+          "cot": "001602",
+          "color": "#ffc4d6"
+        },
+        {
+          "id": "DAX",
+          "nombre": "DAX 40",
+          "yahoo": "^GDAXI",
+          "cot": null,
+          "color": "#4ee8f5"
+        },
+        {
+          "id": "USD",
+          "nombre": "Indice del dollaro",
+          "yahoo": "DX-Y.NYB",
+          "cot": "098662",
+          "color": "#f2f2f7"
+        }
+      ]
+    }
+  ],
+  "historia": {
+    "precios": "5y",
+    "cot_semanas": 330
+  }
+}

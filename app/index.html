@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08071a">
+<meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Forza">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icona-192.png">
+<link rel="apple-touch-icon" href="icona-180.png">
+<title>Forza · Indicatore di mercato</title>
+<style>
+  :root {
+    --bg:#08071a; --card:rgba(255,255,255,.045); --card2:rgba(255,255,255,.02); --ink:#eeecff; --muted:#a19ec8; --faint:#6f6c96;
+    --line:rgba(185,165,255,.15); --line2:rgba(185,165,255,.32);
+    --lila:#b69cff; --viola:#8b6cff; --blu:#6f9bff;
+    --up:#5ef0c2; --down:#ff7c9c; --warn:#ffd27a;
+    --grad:linear-gradient(100deg,#c3a6ff 0%,#8b6cff 45%,#6f9bff 100%);
+    --glow:0 0 24px -6px rgba(139,108,255,.65);
+  }
+  * { box-sizing:border-box; min-width:0; }
+  html { scroll-padding-top:90px; }
+  body { margin:0; color:var(--ink); background:var(--bg); font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; overflow-x:clip; -webkit-font-smoothing:antialiased; }
+  body::before { content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+    background:
+      radial-gradient(800px 520px at 85% -8%, rgba(139,108,255,.32), transparent 62%),
+      radial-gradient(640px 480px at -12% 18%, rgba(80,120,255,.18), transparent 62%),
+      radial-gradient(700px 520px at 50% 110%, rgba(182,156,255,.12), transparent 60%), var(--bg); }
+  .wrap { max-width:1180px; margin:0 auto; padding:0 16px 64px; }
+  .up { color:var(--up); } .down { color:var(--down); } .muted { color:var(--muted); }
+  .dot { width:9px; height:9px; border-radius:50%; display:inline-block; flex:none; }
+  button { font:inherit; color:inherit; }
+  :focus-visible { outline:2px solid var(--lila); outline-offset:2px; }
+
+  header.top { position:sticky; top:0; z-index:10; backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); background:rgba(8,7,26,.72); border-bottom:1px solid var(--line); }
+  header.top .wrap { padding-top:12px; padding-bottom:10px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 18px; }
+  .marchio { display:flex; flex-direction:column; line-height:1.1; }
+  .marchio b { font-size:17px; letter-spacing:.42em; font-weight:600; background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .marchio span { font-size:9.5px; letter-spacing:.32em; color:var(--muted); text-transform:uppercase; margin-top:3px; }
+  .fresco { font-size:12px; color:var(--muted); display:flex; align-items:center; gap:7px; }
+  .fresco i { width:7px; height:7px; border-radius:50%; background:var(--up); box-shadow:0 0 10px var(--up); flex:none; }
+  .fresco.vecchio i { background:var(--warn); box-shadow:0 0 10px var(--warn); }
+  .fresco b { color:var(--ink); font-weight:600; }
+  nav.menu { display:flex; gap:4px; }
+  nav.menu a { display:flex; align-items:center; gap:6px; color:var(--muted); text-decoration:none; font-size:13px; padding:6px 12px; border-radius:99px; }
+  nav.menu a:hover { color:var(--ink); background:rgba(182,156,255,.1); }
+  nav.menu svg { width:17px; height:17px; }
+  @media (max-width:760px) {
+    /* backdrop-filter crea un contenitore per gli elementi fixed: sul telefono si toglie, così il menu resta in basso */
+    header.top { position:static; backdrop-filter:none; -webkit-backdrop-filter:none; background:transparent; }
+    header.top .wrap { padding-top:calc(12px + env(safe-area-inset-top)); }
+    html { scroll-padding-top:12px; }
+    nav.menu { position:fixed; left:12px; right:12px; bottom:calc(10px + env(safe-area-inset-bottom)); z-index:15; justify-content:space-around;
+      background:rgba(20,17,52,.82); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); border:1px solid var(--line2); border-radius:26px; padding:7px 6px; box-shadow:0 10px 40px -10px rgba(0,0,0,.8), var(--glow); }
+    nav.menu a { flex-direction:column; gap:2px; font-size:10.5px; padding:5px 6px; min-width:56px; border-radius:16px; }
+    nav.menu svg { width:21px; height:21px; }
+    .wrap { padding-bottom:110px; }
+  }
+
+  .hero { padding:26px 2px 8px; }
+  .hero h1 { font-family:Georgia,"Times New Roman",serif; font-weight:400; font-size:clamp(28px,5vw,42px); line-height:1.12; margin:0; letter-spacing:-.01em;
+    background:linear-gradient(180deg,#fff 30%,#cbbcff); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .hero p { color:var(--muted); margin:10px 0 0; max-width:60ch; font-size:14px; }
+  .hero .riga-sottile { width:34px; height:1px; background:var(--line2); margin:14px 0 0; }
+  .tessere { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin:20px 0 18px; }
+  @media (max-width:760px) { .tessere { grid-template-columns:repeat(2,1fr); } }
+  .tessera { text-align:left; cursor:pointer; background:linear-gradient(180deg,var(--card),var(--card2)); border:1px solid var(--line); border-radius:18px; padding:12px 14px; transition:border-color .2s, box-shadow .2s; }
+  .tessera:hover { border-color:var(--line2); box-shadow:var(--glow); }
+  .tessera .l { font-size:12px; color:var(--muted); }
+  .tessera .v { font-size:22px; font-weight:600; margin-top:2px; display:flex; align-items:center; gap:8px; }
+  .tessera .s { font-size:12.5px; margin-top:1px; }
+
+  section.card { position:relative; background:linear-gradient(180deg,var(--card),var(--card2)); border:1px solid var(--line); border-radius:22px; padding:18px; margin-bottom:18px;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.05), 0 20px 50px -30px rgba(139,108,255,.55); }
+  .card-h { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:6px; }
+  h2 { font-size:17px; font-weight:600; margin:0; display:flex; align-items:center; gap:10px; }
+  h2 .ico { width:32px; height:32px; border-radius:10px; display:grid; place-items:center; background:rgba(139,108,255,.16); border:1px solid var(--line2); box-shadow:var(--glow); flex:none; }
+  h2 .ico svg { width:17px; height:17px; color:var(--lila); }
+  .intro { color:var(--muted); font-size:13.5px; margin:4px 0 14px; max-width:78ch; }
+  .sottot { font-size:13px; font-weight:600; margin:16px 0 6px; color:#d9d4ff; }
+  .legenda { font-size:12px; color:var(--faint); margin-top:8px; }
+
+  .seg { display:inline-flex; background:rgba(255,255,255,.04); border:1px solid var(--line); border-radius:99px; padding:3px; gap:2px; }
+  .seg button { border:0; background:transparent; color:var(--muted); border-radius:99px; padding:5px 12px; font-size:12.5px; cursor:pointer; min-height:30px; }
+  .seg button.on { background:var(--grad); color:#130f2e; font-weight:650; box-shadow:var(--glow); }
+  .btn { border:0; background:var(--grad); color:#130f2e; font-weight:650; border-radius:99px; padding:8px 16px; font-size:13px; cursor:pointer; min-height:36px; box-shadow:var(--glow); }
+  .btn.sec { background:rgba(182,156,255,.1); color:var(--ink); border:1px solid var(--line2); box-shadow:none; font-weight:500; }
+  .toggles { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0; }
+  .toggles button { min-width:62px; min-height:30px; padding:3px 11px; border-radius:99px; border:1px solid rgba(182,156,255,.45); background:rgba(139,108,255,.16); font-weight:600; font-size:12px; cursor:pointer; display:inline-flex; align-items:center; gap:6px; justify-content:center; letter-spacing:.02em; }
+  .toggles button .dot { box-shadow:0 0 8px currentColor; }
+  .toggles button.off { background:transparent; border-color:var(--line); color:var(--faint); }
+  .toggles button.off .dot { opacity:.25; box-shadow:none; }
+  select { font:inherit; font-size:15px; color:var(--ink); padding:7px 12px; border-radius:12px; border:1px solid var(--line2); background:#16133a; min-height:40px; }
+
+  .pannello + .pannello { margin-top:18px; padding-top:16px; border-top:1px solid var(--line); }
+  .pannello-h { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:6px; }
+  .pannello-h h3 { margin:0; font-size:14px; font-weight:600; letter-spacing:.02em; }
+  .pannello-h span { font-size:12px; color:var(--faint); }
+  .graf { position:relative; border-radius:14px; background:rgba(5,4,18,.55); border:1px solid var(--line); touch-action:pan-y; overflow:hidden; }
+  .graf svg { display:block; width:100%; }
+  .tip { position:absolute; pointer-events:none; background:rgba(18,16,48,.94); border:1px solid var(--line2); color:var(--ink); border-radius:12px; padding:7px 10px; font-size:12px; min-width:130px; display:none; z-index:2; box-shadow:0 10px 30px -10px #000; }
+  .tip .f { color:var(--muted); margin-bottom:3px; }
+  .tip .r { display:flex; justify-content:space-between; gap:12px; align-items:center; }
+  .tip .r span:first-child { display:inline-flex; align-items:center; gap:6px; }
+
+  .segnali { display:grid; grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); gap:12px; }
+  .sg { background:rgba(255,255,255,.03); border:1px solid var(--line); border-radius:18px; padding:14px; display:flex; flex-direction:column; gap:9px; }
+  .sg-h { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
+  .sg-h b { font-size:18px; letter-spacing:.02em; }
+  .badge { font-size:12px; font-weight:600; padding:3px 10px; border-radius:99px; white-space:nowrap; border:1px solid; }
+  .badge.up { background:rgba(94,240,194,.1); border-color:rgba(94,240,194,.35); }
+  .badge.down { background:rgba(255,124,156,.1); border-color:rgba(255,124,156,.35); }
+  .prob { display:flex; align-items:center; gap:12px; }
+  .anello { width:64px; height:64px; flex:none; }
+  .prob .t { font-size:12.5px; color:var(--muted); }
+  .orizz { display:flex; gap:6px; }
+  .orizz span { flex:1; text-align:center; font-size:11.5px; color:var(--muted); background:rgba(255,255,255,.035); border:1px solid var(--line); border-radius:10px; padding:5px 2px; }
+  .orizz span b { display:block; font-size:14px; color:var(--ink); }
+  ul.motivi { list-style:none; margin:0; padding:0; font-size:13px; }
+  ul.motivi li { padding:2px 0 2px 20px; position:relative; color:#d6d2f5; }
+  ul.motivi li::before { position:absolute; left:0; top:2px; font-weight:700; }
+  ul.motivi li.ok::before { content:"✓"; color:var(--up); } ul.motivi li.ko::before { content:"✗"; color:var(--down); } ul.motivi li.in::before { content:"•"; color:var(--faint); }
+  .avviso { background:rgba(255,210,122,.07); border:1px solid rgba(255,210,122,.3); color:#ffe2a6; border-radius:14px; padding:9px 12px; font-size:13px; margin:12px 0 0; }
+  .riga { display:flex; flex-wrap:wrap; gap:4px 12px; align-items:center; padding:9px 6px; border-bottom:1px solid var(--line); font-size:13.5px; cursor:pointer; border-radius:8px; }
+  .riga:hover { background:rgba(182,156,255,.06); }
+  .riga b { min-width:64px; }
+  .vuoto { color:var(--muted); padding:18px; text-align:center; border:1px dashed var(--line2); border-radius:16px; }
+
+  .scelta { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:10px 0; }
+  .scelta strong { font-size:18px; letter-spacing:.03em; margin-left:4px; }
+  .esito { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:10px; margin:10px 0; }
+  .kpi { background:rgba(255,255,255,.03); border:1px solid var(--line); border-radius:14px; padding:9px 12px; }
+  .kpi .l { font-size:12px; color:var(--muted); } .kpi .v { font-size:20px; font-weight:600; }
+
+  .matrice { display:grid; gap:3px; font-size:12px; overflow-x:auto; }
+  .matrice div { padding:8px 2px; text-align:center; border-radius:8px; white-space:nowrap; }
+  .matrice .h { font-weight:600; color:var(--muted); }
+  .matrice .c { cursor:pointer; font-variant-numeric:tabular-nums; border:1px solid transparent; }
+  .matrice .c:hover { border-color:var(--lila); box-shadow:var(--glow); }
+
+  .scroll { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-size:12.5px; }
+  th, td { padding:8px 8px; text-align:right; white-space:nowrap; border-bottom:1px solid var(--line); }
+  th { color:var(--faint); font-weight:600; font-size:11px; text-transform:uppercase; letter-spacing:.04em; }
+  th:nth-child(-n+2), td:nth-child(-n+2) { text-align:left; }
+  tbody tr.cliccabile { cursor:pointer; } tbody tr.cliccabile:hover { background:rgba(182,156,255,.06); }
+  td.id { font-weight:600; } td.id span { display:inline-flex; align-items:center; gap:7px; }
+  .barra { position:relative; width:84px; height:6px; background:rgba(255,255,255,.07); border-radius:4px; display:inline-block; vertical-align:middle; margin-right:8px; }
+  .barra i { position:absolute; top:0; bottom:0; border-radius:4px; }
+  .barra::after { content:""; position:absolute; left:50%; top:-3px; bottom:-3px; width:1px; background:var(--faint); }
+  details { margin-top:12px; } summary { cursor:pointer; color:var(--muted); font-size:13px; }
+
+  .velo { position:fixed; inset:0; background:rgba(3,2,12,.7); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); display:none; z-index:30; align-items:flex-end; justify-content:center; }
+  .velo.aperto { display:flex; }
+  .scheda { background:linear-gradient(180deg,#191545,#121031); border:1px solid var(--line2); width:min(780px,100%); max-height:92vh; overflow-y:auto; border-radius:24px 24px 0 0; padding:18px 18px calc(18px + env(safe-area-inset-bottom)); box-shadow:0 -10px 60px -20px rgba(139,108,255,.6); }
+  @media (min-width:760px) { .velo { align-items:center; } .scheda { border-radius:24px; } }
+  .scheda-h { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:8px; }
+  .comp { display:grid; grid-template-columns:120px 1fr 48px; gap:6px 10px; align-items:center; font-size:13px; }
+  .comp .bar { height:8px; background:rgba(255,255,255,.07); border-radius:5px; position:relative; }
+  .comp .bar i { position:absolute; top:0; bottom:0; border-radius:5px; }
+  .comp .bar::after { content:""; position:absolute; left:50%; top:-3px; bottom:-3px; width:1px; background:var(--faint); }
+  .spiega { font-size:12px; color:var(--faint); grid-column:1/-1; margin:-3px 0 5px; }
+  .cotbar { display:flex; align-items:center; gap:2px; height:80px; position:relative; border-radius:12px; background:rgba(5,4,18,.5); border:1px solid var(--line); padding:0 6px; }
+  .cotbar::after { content:""; position:absolute; left:6px; right:6px; top:50%; height:1px; background:var(--line2); }
+  .cotbar i { flex:1; display:block; position:relative; height:100%; }
+  .cotbar i b { position:absolute; left:0; right:0; border-radius:2px; }
+
+  .guida p { font-size:14px; max-width:78ch; color:#d6d2f5; }
+  .guida b { color:var(--ink); }
+  footer { color:var(--faint); font-size:12px; margin-top:24px; text-align:center; }
+  @media (max-width:600px) { body { font-size:14px; } section.card { padding:14px; border-radius:20px; } .comp { grid-template-columns:96px 1fr 44px; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-graf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-6 4 3 5-7 4 4"/><path d="M3 21h18"/></symbol>
+  <symbol id="i-stella" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l2.2 6.3L20.5 12l-6.3 2.7L12 21l-2.2-6.3L3.5 12l6.3-2.7z"/></symbol>
+  <symbol id="i-bussola" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></symbol>
+  <symbol id="i-griglia" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></symbol>
+  <symbol id="i-lista" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r=".8"/><circle cx="4" cy="12" r=".8"/><circle cx="4" cy="18" r=".8"/></symbol>
+  <symbol id="i-libro" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 016.5 3H20v15H6.5A2.5 2.5 0 004 20.5z"/><path d="M4 20.5A2.5 2.5 0 016.5 23H20v-5"/></symbol>
+</svg>
+<header class="top">
+  <div class="wrap">
+    <div class="marchio"><b>FORZA</b><span>Indicatore di mercato</span></div>
+    <div class="fresco" id="fresco"></div>
+    <nav class="menu">
+      <a href="#indicatore"><svg><use href="#i-graf"/></svg>Indicatore</a>
+      <a href="#segnali"><svg><use href="#i-stella"/></svg>Segnali</a>
+      <a href="#esplora"><svg><use href="#i-bussola"/></svg>Esplora</a>
+      <a href="#classifica"><svg><use href="#i-lista"/></svg>Dati</a>
+      <a href="#guida"><svg><use href="#i-libro"/></svg>Guida</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <h1>Dove c'è forza,<br>oggi.</h1>
+    <div class="riga-sottile"></div>
+    <p>Valute e mercati misurati con RSI, Momentum, MACD e COT report, aggiornati ogni 30 minuti. Io ti do l'analisi, tu decidi.</p>
+    <div class="tessere" id="tessere"></div>
+  </section>
+
+  <section class="card" id="indicatore">
+    <div class="card-h"><h2><span class="ico"><svg><use href="#i-graf"/></svg></span>Indicatore Force</h2><div class="seg" id="range"></div></div>
+    <div id="pannelli"></div>
+  </section>
+
+  <section class="card" id="segnali">
+    <div class="card-h"><h2><span class="ico"><svg><use href="#i-stella"/></svg></span>Segnali con vantaggio storico</h2></div>
+    <p class="intro">Situazioni di oggi in cui, negli ultimi 5 anni, una direzione ha vinto chiaramente nei casi simili. Per ognuna vedi perché è segnalata e quante volte ha funzionato. È un'analisi statistica, non un consiglio di investimento: la decisione è tua.</p>
+    <div id="lista-segnali"></div>
+  </section>
+
+  <section class="card" id="esplora">
+    <div class="card-h"><h2><span class="ico"><svg><use href="#i-bussola"/></svg></span>Esplora</h2><div class="seg" id="modo-esplora"><button data-modo="coppia">Coppia di valute</button><button data-modo="asset">Asset</button></div></div>
+    <div class="scelta" id="scelta"></div>
+    <div id="esplora-esito"></div>
+    <div class="sottot" id="tit-graf-1"></div>
+    <div class="graf" id="graf-esplora"><svg></svg><div class="tip"></div></div>
+    <div class="sottot" id="tit-graf-2"></div>
+    <div class="graf" id="graf-prezzo"><svg></svg><div class="tip"></div></div>
+  </section>
+
+  <section class="card" id="matrice">
+    <div class="card-h"><h2><span class="ico"><svg><use href="#i-griglia"/></svg></span>Matrice delle valute</h2></div>
+    <p class="intro">Forza della valuta della riga meno quella della colonna. Verde acqua: la riga è più forte; rosa: più debole. Tocca una casella per aprire la coppia.</p>
+    <div class="matrice" id="tab-matrice"></div>
+    <div class="legenda" id="legenda-matrice"></div>
+  </section>
+
+  <section class="card" id="classifica">
+    <div class="card-h"><h2><span class="ico"><svg><use href="#i-lista"/></svg></span>Tutti i dati</h2><div class="seg" id="tab-classifica"></div></div>
+    <p class="intro">Classifica con tutti gli indicatori. Tocca una riga per la scheda completa del mercato.</p>
+    <div class="scroll" id="tabella"></div>
+    <details><summary>Tutti i dati del COT report</summary><div class="scroll" id="tabella-cot"></div></details>
+  </section>
+
+  <section class="card guida" id="guida">
+    <div class="card-h"><h2><span class="ico"><svg><use href="#i-libro"/></svg></span>Come leggerla</h2></div>
+    <div id="testo-guida"></div>
+  </section>
+  <footer>Strumento di analisi personale. Non è un consiglio di investimento e non prevede il futuro.<br>Dati: Yahoo Finance (ritardati) e CFTC (COT report).</footer>
+</main>
+
+<div class="velo" id="velo" role="dialog" aria-modal="true" aria-label="Scheda del mercato"><div class="scheda" id="scheda"></div></div>
+
+<script src="datos.js"></script>
+<script>
+{
+let D = window.DATOS;
+const MESI = ['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'];
+const dataBreve = (f) => { const [, m, g] = f.split('-'); return `${+g} ${MESI[+m - 1]}`; };
+const dataLunga = (f) => { const [a, m, g] = f.split('-'); return `${+g} ${MESI[+m - 1]} ${a}`; };
+const num = (v, d = 2) => v == null ? '–' : (+v).toLocaleString('it-IT', { minimumFractionDigits: d, maximumFractionDigits: d });
+const intero = (v) => v == null ? '–' : (+v).toLocaleString('it-IT');
+const sg = (v, d = 2) => v == null ? '–' : Math.abs(v) < 0.5 * 10 ** -d ? num(0, d) : (v > 0 ? '+' : '') + num(v, d);
+const freccia = (v) => v == null ? '–' : Math.abs(v) < 0.005 ? '→ 0,00' : (v > 0 ? '↑ ' : '↓ ') + sg(v);
+const cls = (v) => v == null || Math.abs(v) < 0.005 ? '' : v > 0 ? 'up' : 'down';
+const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const $ = (s, r = document) => r.querySelector(s);
+const PRIORITA = ['EUR', 'GBP', 'AUD', 'NZD', 'USD', 'CAD', 'CHF', 'JPY'];
+const RANGES = { '1M': 22, '2,5M': 56, '6M': 126, '1A': 252 };
+const SETUP_DESC = { estremo: 'forza estrema', forte: 'forza marcata', uscita: 'uscita da un estremo' };
+const C = { up: '#5ef0c2', down: '#ff7c9c', grid: 'rgba(255,255,255,.06)', livello: 'rgba(196,176,255,.55)', zero: 'rgba(255,255,255,.28)', testo: '#a19ec8', fondo: '#0b0a20' };
+let stato = {};
+try { stato = JSON.parse(localStorage.getItem('forza-stato-2') || '{}'); } catch {}
+const salva = () => { try { localStorage.setItem('forza-stato-2', JSON.stringify(stato)); } catch {} };
+stato = { dias: D.parametros?.ventana || 56, attivi: {}, modo: 'coppia', tab: 'divisas', diasEsplora: 126, ...stato };
+const pannello = (id) => D.paneles.find((p) => p.id === id);
+const strumento = (pid, id) => pannello(pid).instrumentos.find((x) => x.id === id);
+const segnali = () => D.oportunidades?.segnali || [];
+const H = () => D.oportunidades?.horizonteDias || 10;
+let nGraf = 0;
+
+/* ---------- grafico ---------- */
+function grafico(cont, o) {
+  const svg = $('svg', cont), tip = $('.tip', cont), gid = 'g' + (++nGraf);
+  const W = cont.clientWidth || 600, H = o.altezza || Math.round(Math.max(220, Math.min(360, W * 0.42)));
+  const m = { l: 8, r: o.etichette === false ? 58 : (W < 520 ? 86 : 100), t: 12, b: 24 };
+  const n = o.fechas.length;
+  let min = o.min, max = o.max;
+  if (min == null) { const tutti = o.linee.flatMap((l) => l.valori).filter((v) => v != null); min = Math.min(...tutti); max = Math.max(...tutti); const pad = (max - min) * 0.08 || 1; min -= pad; max += pad; }
+  const X = (i) => m.l + (i / Math.max(1, n - 1)) * (W - m.l - m.r);
+  const Y = (v) => m.t + (1 - (v - min) / (max - min)) * (H - m.t - m.b);
+  let s = `<defs><filter id="${gid}" x="-5%" y="-20%" width="110%" height="140%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`;
+  const passo = Math.max(1, Math.round(n / (W < 520 ? 4 : 9)));
+  for (let i = 0; i < n; i += passo) s += `<line x1="${X(i)}" x2="${X(i)}" y1="${m.t}" y2="${H - m.b}" stroke="${C.grid}"/><text x="${X(i) + 3}" y="${H - 8}" font-size="10.5" fill="${C.testo}">${dataBreve(o.fechas[i])}</text>`;
+  const livelli = o.livelli || [0, 1, 2, 3, 4].map((k) => ({ v: min + ((max - min) * k) / 4 }));
+  for (const l of livelli) {
+    const y = Y(l.v); if (y < m.t - 1 || y > H - m.b + 1) continue;
+    s += `<line x1="${m.l}" x2="${W - m.r}" y1="${y}" y2="${y}" stroke="${l.colore || C.grid}" ${l.tratteggio ? 'stroke-dasharray="4 4"' : ''}/>`;
+    s += `<text x="${W - 5}" y="${y + 3.5}" font-size="10" fill="${C.testo}" text-anchor="end">${o.fmtAsse ? o.fmtAsse(l.v) : sg(l.v)}</text>`;
+  }
+  if (o.area) {
+    let d = ''; const y0 = Y(0), primo = o.area.valori.findIndex((v) => v != null);
+    o.area.valori.forEach((v, i) => { if (v != null) d += `${d ? 'L' : 'M'}${X(i).toFixed(1)},${Y(v).toFixed(1)}`; });
+    if (d) s += `<defs><linearGradient id="${gid}a" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#b69cff" stop-opacity=".35"/><stop offset="1" stop-color="#6f9bff" stop-opacity=".05"/></linearGradient></defs><path d="${d}L${X(o.area.valori.length - 1)},${y0}L${X(primo)},${y0}Z" fill="url(#${gid}a)"/><path d="${d}" fill="none" stroke="#c8b6ff" stroke-width="1.3" stroke-dasharray="4 3" opacity=".8"/>`;
+  }
+  const et = [];
+  for (const l of o.linee) {
+    let d = '', aperto = false;
+    l.valori.forEach((v, i) => { if (v == null) { aperto = false; return; } d += `${aperto ? 'L' : 'M'}${X(i).toFixed(1)},${Y(v).toFixed(1)}`; aperto = true; });
+    s += `<path d="${d}" fill="none" stroke="${l.colore}" stroke-width="${l.spessore || 1.7}" stroke-linejoin="round" filter="url(#${gid})"/>`;
+    const u = l.valori.at(-1); if (u != null && o.etichette !== false) et.push({ id: l.nome, c: l.colore, y: Y(u) });
+  }
+  et.sort((a, b) => a.y - b.y);
+  for (let k = 1; k < et.length; k++) et[k].y = Math.max(et[k].y, et[k - 1].y + 11);
+  const ecc = (et.at(-1)?.y ?? 0) - (H - m.b); if (ecc > 0) et.forEach((e) => (e.y -= ecc));
+  s += `<line x1="${W - m.r}" x2="${W - m.r}" y1="${m.t}" y2="${H - m.b}" stroke="rgba(185,165,255,.2)"/>`;
+  et.forEach((e) => { s += `<text x="${W - m.r + 5}" y="${e.y + 3.5}" font-size="11" font-weight="700" fill="${e.c}" stroke="${C.fondo}" stroke-width="3" paint-order="stroke">${esc(e.id)}</text>`; });
+  s += `<line class="cur" x1="0" x2="0" y1="${m.t}" y2="${H - m.b}" stroke="rgba(255,255,255,.5)" visibility="hidden"/><rect class="cap" x="${m.l}" y="0" width="${W - m.l - m.r}" height="${H}" fill="transparent"/>`;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('height', H); svg.innerHTML = s;
+  const cur = $('.cur', svg), cap = $('.cap', svg);
+  const muovi = (ev) => {
+    const r = svg.getBoundingClientRect(), px = (ev.touches ? ev.touches[0].clientX : ev.clientX) - r.left;
+    const i = Math.max(0, Math.min(n - 1, Math.round(((px - m.l) / (W - m.l - m.r)) * (n - 1))));
+    cur.setAttribute('x1', X(i)); cur.setAttribute('x2', X(i)); cur.setAttribute('visibility', 'visible');
+    const righe = [...o.linee.map((l) => ({ n: l.nome, c: l.colore, v: l.valori[i] })), ...(o.area ? [{ n: o.area.nome, c: '#c8b6ff', v: o.area.valori[i] }] : [])].filter((x) => x.v != null).sort((a, b) => b.v - a.v);
+    tip.innerHTML = `<div class="f">${dataLunga(o.fechas[i])}</div>` + righe.map((x) => `<div class="r"><span><span class="dot" style="background:${x.c}"></span>${esc(x.n)}</span><span>${o.fmtTip ? o.fmtTip(x.v) : sg(x.v)}</span></div>`).join('');
+    tip.style.display = 'block';
+    tip.style.left = (X(i) + 12 + tip.offsetWidth > W ? X(i) - 12 - tip.offsetWidth : X(i) + 12) + 'px'; tip.style.top = '8px';
+  };
+  const esci = () => { tip.style.display = 'none'; cur.setAttribute('visibility', 'hidden'); };
+  cap.addEventListener('mousemove', muovi); cap.addEventListener('mouseleave', esci);
+  cap.addEventListener('touchstart', muovi, { passive: true }); cap.addEventListener('touchmove', muovi, { passive: true }); cap.addEventListener('touchend', esci);
+}
+// Scala come in MetaTrader: linee tratteggiate a ±scala e a 0.
+const opzForza = (p) => ({ min: -p.escala * 1.07, max: p.escala * 1.07,
+  livelli: [p.escala, 0, -p.escala].map((v) => ({ v, tratteggio: true, colore: v ? C.livello : C.zero })),
+  fmtAsse: (v) => (v ? num(v, 4) : '0,00') });
+
+/* ---------- freschezza e tessere ---------- */
+function freschezza() {
+  const min = Math.round((Date.now() - Date.parse(D.generado)) / 60000);
+  const testo = min < 1 ? 'adesso' : min < 60 ? `${min} min fa` : min < 1440 ? `${Math.round(min / 60)} ore fa` : `${Math.round(min / 1440)} giorni fa`;
+  const el = $('#fresco'); el.classList.toggle('vecchio', min > 180);
+  el.innerHTML = `<i></i><span>Aggiornato <b>${testo}</b> · candela del ${dataLunga(D.ultimaVela)}</span>`;
+}
+function tessere() {
+  const v = pannello('divisas'), a = pannello('activos');
+  const t = (l, x, pid) => `<button class="tessera" data-scheda="${x.id}" data-p="${pid}"><div class="l">${l}</div><div class="v"><span class="dot" style="background:${x.color};box-shadow:0 0 10px ${x.color}"></span>${x.id}</div><div class="s ${cls(x.fuerza)}">${sg(x.fuerza)}</div></button>`;
+  const att = segnali().filter((s) => s.dir !== 0);
+  $('#tessere').innerHTML = t('Valuta più forte', strumento('divisas', v.ranking[0]), 'divisas') + t('Valuta più debole', strumento('divisas', v.ranking.at(-1)), 'divisas') + t('Asset più forte', strumento('activos', a.ranking[0]), 'activos') +
+    `<button class="tessera" data-vai="segnali"><div class="l">Segnali con vantaggio</div><div class="v">${att.length}</div><div class="s muted">${att.length ? att.slice(0, 3).map((s) => s.id).join(' · ') + (att.length > 3 ? '…' : '') : 'nessuno oggi'}</div></button>`;
+}
+
+/* ---------- pannelli Force ---------- */
+function htmlPannelli() {
+  $('#range').innerHTML = Object.keys(RANGES).map((r) => `<button data-r="${r}">${r}</button>`).join('');
+  $('#pannelli').innerHTML = D.paneles.map((p) => `<div class="pannello" id="pan-${p.id}">
+    <div class="pannello-h"><h3>${esc(p.titulo)}</h3><span>Giornaliero · scala ±${num(p.escala, 4)}</span></div>
+    <div class="toggles">${p.instrumentos.map((x) => `<button data-id="${x.id}" data-pan="${p.id}" aria-pressed="true"><span class="dot" style="background:${x.color};color:${x.color}"></span>${x.id}</button>`).join('')}</div>
+    <div class="graf" id="graf-${p.id}"><svg></svg><div class="tip"></div></div></div>`).join('');
+}
+function disegnaPannello(p) {
+  const attivi = stato.attivi[p.id] || p.instrumentos.map((x) => x.id);
+  const n = Math.min(stato.dias, p.fechas.length), i0 = p.fechas.length - n;
+  grafico($(`#graf-${p.id}`), { fechas: p.fechas.slice(i0), ...opzForza(p),
+    linee: p.instrumentos.filter((x) => attivi.includes(x.id)).map((x) => ({ nome: x.id, colore: x.color, valori: p.series[x.id].slice(i0), spessore: x.id === 'USD' ? 2.1 : 1.6 })) });
+  document.querySelectorAll(`#pan-${p.id} .toggles button`).forEach((b) => { const on = attivi.includes(b.dataset.id); b.classList.toggle('off', !on); b.setAttribute('aria-pressed', on); });
+  document.querySelectorAll('#range button').forEach((b) => b.classList.toggle('on', RANGES[b.dataset.r] === stato.dias));
+}
+
+/* ---------- segnali ---------- */
+function probDir(stat, s) { if (!stat || !stat.n) return null; return s.lettura.tipo === 'inversione' ? 100 - stat.continua : stat.continua; }
+function anello(pct, dir) {
+  const r = 27, c = 2 * Math.PI * r, col = dir > 0 ? C.up : C.down, id = 'an' + (++nGraf);
+  return `<svg class="anello" viewBox="0 0 64 64"><defs><linearGradient id="${id}" x1="0" x2="1"><stop offset="0" stop-color="#b69cff"/><stop offset="1" stop-color="${col}"/></linearGradient></defs>
+    <circle cx="32" cy="32" r="${r}" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="5"/>
+    <circle cx="32" cy="32" r="${r}" fill="none" stroke="url(#${id})" stroke-width="5" stroke-linecap="round" stroke-dasharray="${(c * pct) / 100} ${c}" transform="rotate(-90 32 32)" style="filter:drop-shadow(0 0 4px ${col})"/>
+    <text x="32" y="37" text-anchor="middle" font-size="15" font-weight="700" fill="#eeecff">${pct}%</text></svg>`;
+}
+function cartaSegnale(s) {
+  const h = H(), g = s.storicoGlobale[h], p = s.storicoProprio?.[h];
+  const cosa = s.lettura.tipo === 'inversione' ? 'possibile rimbalzo' : 'possibile continuazione';
+  return `<article class="sg">
+    <div class="sg-h"><b>${esc(s.id)}</b><span class="badge ${s.dir > 0 ? 'up' : 'down'}">${s.dir > 0 ? '▲' : '▼'} ${cosa}</span></div>
+    <div class="muted" style="font-size:13px">${s.tipo === 'coppia' ? 'Coppia' : 'Asset'} con ${SETUP_DESC[s.setup]} (${sg(s.valore)}), trend ${s.trend > 0 ? 'in salita' : 'in discesa'}.</div>
+    <div class="prob">${anello(s.lettura.prob, s.dir)}<span class="t">Nei ${intero(g.n)} casi simili degli ultimi 5 anni (tutte le ${s.tipo === 'coppia' ? 'coppie' : 'asset'}) il prezzo è andato in questa direzione nei ${h} giorni successivi${p?.n ? `. Solo ${esc(s.id)}: ${probDir(p, s)}% su ${p.n} casi` : ''}.</span></div>
+    <div class="orizz">${D.oportunidades.horizontes.map((x) => `<span>${x} giorni<b>${probDir(s.storicoGlobale[x], s) ?? '–'}%</b></span>`).join('')}</div>
+    <ul class="motivi">${s.motivi.map((m) => `<li class="${m.ok == null ? 'in' : m.ok ? 'ok' : 'ko'}">${esc(m.testo)}</li>`).join('')}</ul>
+    <div><button class="btn sec" data-apri="${esc(s.id)}" data-tipo="${s.tipo}">Apri il grafico</button></div>
+  </article>`;
+}
+function disegnaSegnali() {
+  const tutti = segnali(), attivi = tutti.filter((s) => s.dir !== 0), altri = tutti.filter((s) => s.dir === 0);
+  let html = attivi.length ? `<div class="segnali">${attivi.map(cartaSegnale).join('')}</div>` : '<div class="vuoto">Oggi nessuna situazione ha un vantaggio storico chiaro. Meglio aspettare.</div>';
+  const conta = {}; attivi.filter((s) => s.tipo === 'coppia').forEach((s) => [s.base, s.cotizada].forEach((v) => (conta[v] = (conta[v] || 0) + 1)));
+  const ripetute = Object.entries(conta).filter(([, c]) => c >= 2).map(([v]) => v);
+  if (ripetute.length) html += `<p class="avviso">Attenzione: questi segnali condividono le stesse valute (${ripetute.join(', ')}). Non sono indipendenti: in pratica raccontano pochi movimenti, non ${attivi.length}.</p>`;
+  if (altri.length) html += `<div class="sottot" style="margin-top:18px">Da osservare, senza vantaggio storico</div>${altri.map((s) => { const g = s.storicoGlobale[H()]; return `<div class="riga" data-apri="${esc(s.id)}" data-tipo="${s.tipo}"><b>${esc(s.id)}</b><span>${SETUP_DESC[s.setup]} ${sg(s.valore)}</span><span class="muted">in passato ha continuato il ${g.continua ?? '–'}% delle volte (n=${intero(g.n)})</span></div>`; }).join('')}`;
+  $('#lista-segnali').innerHTML = html;
+}
+
+/* ---------- matrice ---------- */
+function colore(v, E) { const a = Math.min(1, Math.abs(v) / (E * 1.9)); return v >= 0 ? `rgba(94,240,194,${0.06 + a * 0.55})` : `rgba(255,124,156,${0.06 + a * 0.55})`; }
+function disegnaMatrice() {
+  const p = pannello('divisas'), f = Object.fromEntries(p.instrumentos.map((x) => [x.id, x.fuerza])), ids = p.ranking;
+  let h = `<div class="h"></div>` + ids.map((c) => `<div class="h">${c}</div>`).join('');
+  for (const r of ids) {
+    h += `<div class="h">${r}</div>`;
+    for (const c of ids) {
+      if (r === c) { h += '<div></div>'; continue; }
+      const v = f[r] - f[c], forte = Math.abs(v) > p.escala * 1.2;
+      h += `<div class="c" style="background:${colore(v, p.escala)};color:${forte ? '#0b0a20' : 'inherit'};font-weight:${forte ? 700 : 400}" data-b="${r}" data-q="${c}" title="${r} contro ${c}">${sg(v, 1)}</div>`;
+    }
+  }
+  const m = $('#tab-matrice'); m.style.gridTemplateColumns = `44px repeat(${ids.length}, minmax(44px,1fr))`; m.innerHTML = h;
+  const so = D.oportunidades?.studio?.coppie?.soglie;
+  $('#legenda-matrice').textContent = so ? `Oltre ±${num(so.fuerte, 2)} la differenza è marcata, oltre ±${num(so.extremo, 2)} è estrema.` : '';
+}
+
+/* ---------- esplora ---------- */
+function apriCoppia(a, b, scorri = true) { stato.modo = 'coppia'; stato.coppia = [a, b]; salva(); disegnaEsplora(); if (scorri) $('#esplora').scrollIntoView({ behavior: 'smooth' }); }
+function apriAsset(id, scorri = true) { stato.modo = 'asset'; stato.asset = id; salva(); disegnaEsplora(); if (scorri) $('#esplora').scrollIntoView({ behavior: 'smooth' }); }
+function kpiLettura(segn, nota) {
+  return `<div class="kpi"><div class="l">Lettura storica</div><div class="v">${segn ? (segn.dir ? `<span class="${segn.dir > 0 ? 'up' : 'down'}">${segn.dir > 0 ? '▲' : '▼'} ${segn.lettura.prob}%</span>` : 'Neutra') : 'Nessuna'}</div><div class="l">${segn ? (segn.dir ? (segn.lettura.tipo === 'inversione' ? 'possibile rimbalzo' : 'possibile continuazione') + ` a ${H()} giorni` : 'senza vantaggio storico') : nota}</div></div>`;
+}
+const motiviHtml = (segn) => segn ? `<ul class="motivi">${segn.motivi.map((m) => `<li class="${m.ok == null ? 'in' : m.ok ? 'ok' : 'ko'}">${esc(m.testo)}</li>`).join('')}</ul>` : '';
+const rangeEsplora = (n) => `<div class="seg" style="margin-top:10px">${Object.keys(RANGES).map((r) => `<button data-re="${r}" class="${RANGES[r] === n ? 'on' : ''}">${r}</button>`).join('')}</div>`;
+function disegnaEsplora() {
+  document.querySelectorAll('#modo-esplora button').forEach((b) => b.classList.toggle('on', b.dataset.modo === stato.modo));
+  if (stato.modo === 'asset') return esploraAsset();
+  const p = pannello('divisas');
+  let [a, b] = stato.coppia || [p.ranking[0], p.ranking.at(-1)];
+  if (a === b) b = p.ranking.find((x) => x !== a);
+  const opz = (sel) => p.instrumentos.map((x) => `<option value="${x.id}" ${x.id === sel ? 'selected' : ''}>${x.id} · ${esc(x.nombre)}</option>`).join('');
+  const [base, quota] = PRIORITA.indexOf(a) <= PRIORITA.indexOf(b) ? [a, b] : [b, a], id = base + quota;
+  $('#scelta').innerHTML = `<select id="sel-base" aria-label="Prima valuta">${opz(a)}</select><span class="muted">contro</span><select id="sel-quota" aria-label="Seconda valuta">${opz(b)}</select><strong>${id}</strong>`;
+  const n = Math.min(stato.diasEsplora, p.fechas.length), i0 = p.fechas.length - n, fechas = p.fechas.slice(i0);
+  const fb = p.series[base].slice(i0), fq = p.series[quota].slice(i0);
+  const diff = fb.map((v, i) => (v == null || fq[i] == null ? null : +(v - fq[i]).toFixed(3)));
+  const ib = strumento('divisas', base), iq = strumento('divisas', quota);
+  const prz = (k) => (p.precios[k] ? p.precios[k].slice(i0) : fechas.map(() => 1));
+  const pb = prz(base), pq = prz(quota), prezzo = pb.map((v, i) => v / pq[i]);
+  const segn = segnali().find((s) => s.id === id), d = diff.at(-1), so = D.oportunidades?.studio?.coppie?.soglie;
+  $('#esplora-esito').innerHTML = `<div class="esito">
+    <div class="kpi"><div class="l">Differenziale di forza</div><div class="v ${cls(d)}">${sg(d)}</div><div class="l">${base} ${sg(ib.fuerza)} · ${quota} ${sg(iq.fuerza)}</div></div>
+    <div class="kpi"><div class="l">Prezzo in ${n} giorni</div><div class="v ${cls(prezzo.at(-1) - prezzo[0])}">${sg((prezzo.at(-1) / prezzo[0] - 1) * 100)}%</div><div class="l">calcolato dai futures CME</div></div>
+    ${kpiLettura(segn, so ? `differenziale sotto ±${num(so.fuerte, 2)}: niente da segnalare` : '')}</div>${motiviHtml(segn)}${rangeEsplora(n)}`;
+  $('#tit-graf-1').textContent = 'Forza delle due valute e differenziale';
+  $('#tit-graf-2').textContent = `Prezzo ${id}`;
+  const E2 = p.escala * 2.05;
+  grafico($('#graf-esplora'), { fechas, min: -E2, max: E2,
+    livelli: (so ? [so.extremo, so.fuerte, 0, -so.fuerte, -so.extremo] : [0]).map((v) => ({ v, tratteggio: true, colore: !v ? C.zero : Math.abs(v) === so.extremo ? C.livello : 'rgba(196,176,255,.25)' })),
+    linee: [{ nome: base, colore: ib.color, valori: fb }, { nome: quota, colore: iq.color, valori: fq }],
+    area: { nome: 'Differenziale', valori: diff } });
+  const dec = prezzo.at(-1) > 20 ? 2 : 4;
+  grafico($('#graf-prezzo'), { fechas, altezza: 190, linee: [{ nome: id, colore: '#b69cff', valori: prezzo, spessore: 2 }], fmtAsse: (v) => num(v, dec), fmtTip: (v) => num(v, dec) });
+}
+function esploraAsset() {
+  const p = pannello('activos');
+  const id = p.instrumentos.some((x) => x.id === stato.asset) ? stato.asset : p.ranking[0], x = strumento('activos', id);
+  $('#scelta').innerHTML = `<select id="sel-asset" aria-label="Asset">${p.instrumentos.map((y) => `<option value="${y.id}" ${y.id === id ? 'selected' : ''}>${y.id} · ${esc(y.nombre)}</option>`).join('')}</select><button class="btn sec" data-scheda="${id}" data-p="activos">Scheda completa</button>`;
+  const n = Math.min(stato.diasEsplora, p.fechas.length), i0 = p.fechas.length - n, fechas = p.fechas.slice(i0);
+  const pr = p.precios[id].slice(i0), segn = segnali().find((s) => s.tipo === 'asset' && s.id === id), so = D.oportunidades?.studio?.asset?.soglie;
+  $('#esplora-esito').innerHTML = `<div class="esito">
+    <div class="kpi"><div class="l">Forza</div><div class="v ${cls(x.fuerza)}">${sg(x.fuerza)}</div><div class="l">${freccia(x.cambio3d)} in 3 giorni · posto ${p.ranking.indexOf(id) + 1} di ${p.ranking.length}</div></div>
+    <div class="kpi"><div class="l">Prezzo in ${n} giorni</div><div class="v ${cls(pr.at(-1) - pr[0])}">${sg((pr.at(-1) / pr[0] - 1) * 100)}%</div><div class="l">ultimo ${num(pr.at(-1), pr.at(-1) > 20 ? 2 : 4)}</div></div>
+    ${kpiLettura(segn, so ? `forza sotto ±${num(so.fuerte, 2)}: niente da segnalare` : '')}</div>${motiviHtml(segn)}${rangeEsplora(n)}`;
+  $('#tit-graf-1').textContent = `Forza di ${id}`;
+  $('#tit-graf-2').textContent = `Prezzo ${id}`;
+  grafico($('#graf-esplora'), { fechas, ...opzForza(p), linee: [{ nome: id, colore: x.color, valori: p.series[id].slice(i0), spessore: 2.2 }] });
+  const dec = pr.at(-1) > 20 ? 2 : 4;
+  grafico($('#graf-prezzo'), { fechas, altezza: 190, linee: [{ nome: id, colore: x.color, valori: pr, spessore: 2 }], fmtAsse: (v) => num(v, dec), fmtTip: (v) => num(v, dec) });
+}
+
+/* ---------- tabelle ---------- */
+function disegnaTabelle() {
+  $('#tab-classifica').innerHTML = D.paneles.map((p) => `<button data-tab="${p.id}" class="${stato.tab === p.id ? 'on' : ''}">${p.id === 'divisas' ? 'Valute' : 'Asset'}</button>`).join('');
+  const p = pannello(stato.tab) || D.paneles[0];
+  const barra = (v) => { const w = Math.min(1, Math.abs(v) / p.escala) * 42, col = v >= 0 ? C.up : C.down; return `<span class="barra"><i style="${v >= 0 ? 'left' : 'right'}:50%;width:${w}px;background:${col};box-shadow:0 0 6px ${col}"></i></span>`; };
+  const righe = p.ranking.map((id) => strumento(p.id, id));
+  $('#tabella').innerHTML = `<table><thead><tr><th>#</th><th>Mercato</th><th>Forza</th><th>3 giorni</th><th>RSI 14</th><th>Momentum 10</th><th>MACD</th><th>Posizione 20 g</th><th>COT indice</th><th>Speculatori</th><th>Δ settimana</th></tr></thead><tbody>` +
+    righe.map((x, k) => `<tr class="cliccabile" data-scheda="${x.id}" data-p="${p.id}"><td>${k + 1}</td><td class="id"><span><span class="dot" style="background:${x.color};box-shadow:0 0 8px ${x.color}"></span>${x.id}</span></td>
+      <td>${barra(x.fuerza)}<b class="${cls(x.fuerza)}">${sg(x.fuerza)}</b></td><td class="${cls(x.cambio3d)}">${freccia(x.cambio3d)}</td>
+      <td>${num(x.rsi, 1)}</td><td class="${cls(x.momentumPct)}">${sg(x.momentumPct)}%</td>
+      <td class="${cls(x.macd.linea)}">${x.macd.linea == null ? '–' : (x.macd.linea >= 0 ? 'Rialzista' : 'Ribassista') + (x.macd.histogramaPositivo === (x.macd.linea >= 0) ? '' : ' (rallenta)')}</td>
+      <td>${sg(x.posicion)}</td><td>${x.cot ? x.cot.indice52s + '%' : '–'}</td><td>${x.cot ? intero(x.cot.especuladores) : '–'}</td>
+      <td class="${cls(x.cot?.cambioSemanal)}">${x.cot?.cambioSemanal == null ? '–' : (x.cot.cambioSemanal > 0 ? '+' : '') + intero(x.cot.cambioSemanal)}</td></tr>`).join('') + '</tbody></table>';
+  const conCot = p.instrumentos.filter((x) => x.cot);
+  $('#tabella-cot').innerHTML = conCot.length ? `<table><thead><tr><th>Mercato</th><th>Contratto CFTC</th><th>Report</th><th>Speculatori</th><th>Δ settimana</th><th>Commerciali</th><th>Fondi a leva</th><th>Asset manager</th><th>Dealer</th><th>Open interest</th><th>Indice 52 sett.</th></tr></thead><tbody>` +
+    conCot.map((x) => `<tr><td class="id"><span><span class="dot" style="background:${x.color}"></span>${x.id}</span></td><td>${esc(x.cot.mercado.split(' - ')[0])}</td><td>${dataLunga(x.cot.fechaInforme)}</td><td>${intero(x.cot.especuladores)}</td><td>${x.cot.cambioSemanal == null ? '–' : (x.cot.cambioSemanal > 0 ? '+' : '') + intero(x.cot.cambioSemanal)}</td><td>${intero(x.cot.comerciales)}</td><td>${intero(x.cot.tff?.fondosApalancados)}</td><td>${intero(x.cot.tff?.assetManagers)}</td><td>${intero(x.cot.tff?.dealers)}</td><td>${intero(x.cot.interesAbierto)}</td><td>${x.cot.indice52s}%</td></tr>`).join('') +
+    '</tbody></table><p class="legenda">Posizioni nette (lunghe − corte). Indice 52 settimane: 0% = posizione più venduta dell\'ultimo anno, 100% = più comprata. Dati del martedì, pubblicati il venerdì. Il DAX non ha COT.</p>' : '<p class="legenda">Nessun dato COT.</p>';
+}
+
+/* ---------- scheda di un mercato ---------- */
+const SPIEGA = {
+  posicion: 'Dove si trova rispetto al minimo (−1) e al massimo (+1) degli ultimi 20 giorni.',
+  rsi: 'RSI a 14 giorni: sopra 50 prevale la spinta in acquisto. Oltre 75 o sotto 25 è in eccesso.',
+  macd: 'Direzione del trend di medio periodo (MACD 12, 26, 9), rispetto alla sua ampiezza abituale.',
+  momentum: 'Velocità del movimento negli ultimi 10 giorni, rispetto alla sua ampiezza abituale.',
+  cot: 'Posizione degli speculatori nel COT rispetto all\'ultimo anno: +1 massimo di acquisti, −1 massimo di vendite.',
+};
+const NOMI_COMP = { posicion: 'Posizione 20 g', rsi: 'RSI', macd: 'MACD', momentum: 'Momentum', cot: 'COT' };
+function apriScheda(pid, id) {
+  const p = pannello(pid), x = strumento(pid, id), n = Math.min(126, p.fechas.length), i0 = p.fechas.length - n, pesi = D.parametros.pesos;
+  const comp = Object.entries(x.componentes).map(([k, v]) => {
+    const w = v == null ? 0 : Math.abs(v) * 50, col = v >= 0 ? C.up : C.down;
+    return `<span>${NOMI_COMP[k]} <span class="muted">${Math.round(pesi[k] * 100)}%</span></span><div class="bar"><i style="${v >= 0 ? 'left' : 'right'}:50%;width:${w}%;background:${col};box-shadow:0 0 8px ${col}"></i></div><b class="${cls(v)}">${v == null ? '–' : sg(v)}</b><div class="spiega">${SPIEGA[k]}</div>`;
+  }).join('');
+  const rel = segnali().filter((s) => s.id === id || s.base === id || s.cotizada === id);
+  const cotH = x.cotHistoria || [], maxC = Math.max(1, ...cotH.map((c) => Math.abs(c.n)));
+  const cotHtml = cotH.length && x.cot ? `<div class="sottot">COT: posizione netta degli speculatori, ultime ${cotH.length} settimane</div><div class="cotbar">${cotH.map((c) => { const h = (Math.abs(c.n) / maxC) * 48; return `<i title="${dataLunga(c.f)}: ${intero(c.n)}"><b style="${c.n >= 0 ? `bottom:50%;height:${h}%;background:${C.up}` : `top:50%;height:${h}%;background:${C.down}`}"></b></i>`; }).join('')}</div><div class="legenda">Da ${dataLunga(cotH[0].f)} a ${dataLunga(cotH.at(-1).f)} · ultimo netto ${intero(x.cot.especuladores)} (${x.cot.indice52s}% del range annuale)</div>` : '';
+  $('#scheda').innerHTML = `
+    <div class="scheda-h"><h2><span class="dot" style="background:${x.color};box-shadow:0 0 10px ${x.color}"></span>${x.id} · ${esc(x.nombre)}</h2><button class="btn sec" id="chiudi">Chiudi</button></div>
+    <div class="esito">
+      <div class="kpi"><div class="l">Forza (scala ±${num(p.escala, 4)})</div><div class="v ${cls(x.fuerza)}">${sg(x.fuerza)}</div><div class="l">${freccia(x.cambio3d)} in 3 giorni · posto ${p.ranking.indexOf(id) + 1} di ${p.ranking.length}</div></div>
+      <div class="kpi"><div class="l">RSI 14 · Momentum 10</div><div class="v">${num(x.rsi, 1)} · <span class="${cls(x.momentumPct)}">${sg(x.momentumPct)}%</span></div><div class="l">MACD ${x.macd.linea >= 0 ? 'rialzista' : 'ribassista'}${x.macd.histogramaPositivo === (x.macd.linea >= 0) ? '' : ', in rallentamento'}</div></div>
+    </div>
+    <div class="sottot">Da cosa è composta la forza</div><div class="comp">${comp}</div>
+    <div class="sottot">Forza negli ultimi ${n} giorni</div><div class="graf" id="graf-scheda"><svg></svg><div class="tip"></div></div>
+    ${p.precios[id] ? `<div class="sottot">Prezzo${pid === 'divisas' ? ' del future contro dollaro' : ''}</div><div class="graf" id="graf-scheda-p"><svg></svg><div class="tip"></div></div>` : ''}
+    ${cotHtml}
+    ${rel.length ? `<div class="sottot">Situazioni attive che lo riguardano</div>${rel.map((s) => `<div class="riga" data-apri="${esc(s.id)}" data-tipo="${s.tipo}"><b>${esc(s.id)}</b><span>${SETUP_DESC[s.setup]} ${sg(s.valore)}</span><span class="${s.dir > 0 ? 'up' : s.dir < 0 ? 'down' : 'muted'}">${s.dir ? (s.dir > 0 ? '▲ ' : '▼ ') + s.lettura.prob + '% storico' : 'senza vantaggio storico'}</span></div>`).join('')}` : ''}`;
+  $('#velo').classList.add('aperto'); document.body.style.overflow = 'hidden';
+  grafico($('#graf-scheda'), { fechas: p.fechas.slice(i0), altezza: 200, ...opzForza(p), linee: [{ nome: x.id, colore: x.color, valori: p.series[id].slice(i0), spessore: 2.2 }] });
+  if (p.precios[id]) { const pr = p.precios[id].slice(i0), dec = pr.at(-1) > 20 ? 2 : 4; grafico($('#graf-scheda-p'), { fechas: p.fechas.slice(i0), altezza: 170, linee: [{ nome: x.id, colore: x.color, valori: pr, spessore: 2 }], fmtAsse: (v) => num(v, dec), fmtTip: (v) => num(v, dec) }); }
+  $('#chiudi').focus();
+}
+function chiudiScheda() { $('#velo').classList.remove('aperto'); document.body.style.overflow = ''; }
+
+/* ---------- guida ---------- */
+function guida() {
+  const v = pannello('divisas'), a = pannello('activos'), so = D.oportunidades?.studio || {}, h = H(), pz = D.parametros.pesos, op = D.parametros.oportunidades || {};
+  const ce = so.coppie?.estremo?.[h], ae = so.asset?.estremo?.[h];
+  $('#testo-guida').innerHTML = `
+    <p><b>Force (valute, scala ±${num(v.escala, 4)}).</b> Ogni valuta è misurata contro le altre 7 usando il suo future sul dollaro (6E, 6B, 6A, 6N, 6C, 6S, 6J); il dollaro esce dagli stessi dati. <b>Force 2.0 (asset, scala ±${num(a.escala, 4)}).</b> Bitcoin, oro, Nasdaq 100, S&amp;P 500, Nikkei 225, Brent, grano, DAX e indice del dollaro, ognuno sul proprio prezzo. Come in MetaTrader, quando una linea arriva alla linea tratteggiata in alto o in basso il mercato è al massimo della forza o della debolezza.</p>
+    <p><b>Da cosa nasce la forza.</b> Cinque componenti: posizione nel range di 20 giorni (${Math.round(pz.posicion * 100)}%), RSI 14 (${Math.round(pz.rsi * 100)}%), MACD 12-26-9 (${Math.round(pz.macd * 100)}%), Momentum 10 (${Math.round(pz.momentum * 100)}%) e COT degli speculatori (${Math.round(pz.cot * 100)}%). Tocca un mercato per vedere ogni componente.</p>
+    <p><b>Segnali.</b> L'app guarda cosa è successo in passato nella stessa situazione (forza marcata, forza estrema, uscita da un estremo) e conta quante volte il prezzo ha continuato nella direzione del trend. Se una direzione ha vinto almeno nel ${Math.round((op.umbral_ventaja || 0.55) * 100)}% di almeno ${op.casos_minimos || 100} casi, diventa un segnale. Altrimenti resta "da osservare".</p>
+    <p><b>Cosa dicono i dati finora.</b> ${ce?.n ? `Quando il differenziale tra due valute era estremo (oltre ±${num(so.coppie.soglie.extremo, 2)}), il trend è continuato nei ${h} giorni successivi solo nel ${ce.continua}% dei ${intero(ce.n)} casi: più spesso c'è stato un rimbalzo.` : ''} ${ae?.n ? `Per gli asset con forza estrema la continuazione è stata del ${ae.continua}% (${intero(ae.n)} casi).` : ''} Inseguire il più forte contro il più debole, da solo, non ha funzionato.</p>
+    <p><b>Limiti.</b> Dati giornalieri e gratuiti, con circa 10–15 minuti di ritardo. Il COT è settimanale: dati del martedì pubblicati il venerdì. Casi vicini nel tempo e coppie con la stessa valuta non sono indipendenti, quindi le percentuali sono indicative. Il passato non garantisce il futuro.</p>`;
+}
+
+/* ---------- montaggio ---------- */
+function disegnaTutto() {
+  freschezza(); tessere(); htmlPannelli(); D.paneles.forEach(disegnaPannello);
+  disegnaSegnali(); disegnaEsplora(); disegnaMatrice(); disegnaTabelle(); guida();
+}
+function apriDaId(id, tipo) { chiudiScheda(); if (tipo === 'coppia') apriCoppia(id.slice(0, 3), id.slice(3)); else apriAsset(id); }
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('[data-apri],[data-b],[data-scheda],[data-id],[data-r],[data-re],[data-modo],[data-tab],[data-vai],#chiudi');
+  if (!t) { if (e.target.id === 'velo') chiudiScheda(); return; }
+  const d = t.dataset;
+  if (t.id === 'chiudi') return chiudiScheda();
+  if (d.vai) return $('#' + d.vai).scrollIntoView({ behavior: 'smooth' });
+  if (d.apri) return apriDaId(d.apri, d.tipo);
+  if (d.b) return apriCoppia(d.b, d.q);
+  if (d.scheda) return apriScheda(d.p, d.scheda);
+  if (d.re) { stato.diasEsplora = RANGES[d.re]; salva(); return disegnaEsplora(); }
+  if (d.modo) { stato.modo = d.modo; salva(); return disegnaEsplora(); }
+  if (d.tab) { stato.tab = d.tab; salva(); return disegnaTabelle(); }
+  if (d.r) { stato.dias = RANGES[d.r]; salva(); return D.paneles.forEach(disegnaPannello); }
+  if (d.id) {
+    const p = pannello(d.pan), a = stato.attivi[p.id] || p.instrumentos.map((x) => x.id);
+    stato.attivi[p.id] = a.includes(d.id) ? a.filter((x) => x !== d.id) : [...a, d.id]; salva(); disegnaPannello(p);
+  }
+});
+document.addEventListener('change', (e) => {
+  if (e.target.id === 'sel-base' || e.target.id === 'sel-quota') apriCoppia($('#sel-base').value, $('#sel-quota').value, false);
+  if (e.target.id === 'sel-asset') apriAsset(e.target.value, false);
+});
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') chiudiScheda(); });
+let tr; addEventListener('resize', () => { clearTimeout(tr); tr = setTimeout(() => { D.paneles.forEach(disegnaPannello); disegnaEsplora(); }, 150); });
+
+disegnaTutto();
+setInterval(freschezza, 60000);
+// Aggiornamento automatico: ogni 10 minuti rilegge i dati calcolati dal motore.
+if (location.protocol.startsWith('http')) setInterval(async () => {
+  try {
+    const r = await fetch('datos.json?t=' + Date.now(), { cache: 'no-store' });
+    if (!r.ok) return;
+    const nuovo = await r.json();
+    if (nuovo.generado !== D.generado) { D = nuovo; window.DATOS = nuovo; disegnaTutto(); }
+  } catch {}
+}, 600000);
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>

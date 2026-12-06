@@ -1,0 +1,62 @@
+# Motore dell'indicatore: ogni 30 minuti scarica i dati, ricalcola, pubblica l'app
+# su GitHub Pages e manda gli avvisi su Telegram. Gira sui server di GitHub (PC spento).
+name: Motore Forza
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: motore
+  cancel-in-progress: false
+
+jobs:
+  calcola:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Calcolo e avvisi
+        id: motore
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          URL_APP: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+        run: node motor/calcular.mjs --enviar
+
+      - name: Salva lo stato degli avvisi
+        run: |
+          if [ -n "$(git status --porcelain estado)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add estado
+            git commit -m "Stato avvisi"
+            git pull --rebase
+            git push
+          fi
+
+      - uses: actions/configure-pages@v5
+        if: steps.motore.outputs.ok == 'true'
+
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.motore.outputs.ok == 'true'
+        with:
+          path: app
+
+      - id: deploy
+        uses: actions/deploy-pages@v4
+        if: steps.motore.outputs.ok == 'true'

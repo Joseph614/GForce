@@ -1,0 +1,15 @@
+# Materiale personale o con copyright: non va nel repository pubblico
+*.pdf
+*.jpg
+*.jpeg
+*.png
+!app/icona-*.png
+.claude/
+
+# Dati generati dal motore (li ricrea GitHub a ogni esecuzione)
+datos/
+app/datos.js
+app/datos.json
+
+node_modules/
+.env

@@ -1,0 +1,41 @@
+{
+ "zonas": {
+  "divisas:EUR": "neutra",
+  "divisas:GBP": "neutra",
+  "divisas:AUD": "bassa",
+  "divisas:NZD": "bassa",
+  "divisas:CAD": "alta",
+  "divisas:CHF": "neutra",
+  "divisas:JPY": "neutra",
+  "divisas:USD": "alta",
+  "activos:BTC": "bassa",
+  "activos:XAU": "neutra",
+  "activos:US100": "neutra",
+  "activos:SP500": "neutra",
+  "activos:JP225": "neutra",
+  "activos:BRENT": "neutra",
+  "activos:WHEAT": "neutra",
+  "activos:DAX": "neutra",
+  "activos:USD": "alta"
+ },
+ "lider": {
+  "divisas": {
+   "forte": "CAD",
+   "debole": "NZD"
+  },
+  "activos": {
+   "forte": "USD",
+   "debole": "BTC"
+  }
+ },
+ "inviati": {
+  "segnale:NZDCAD:estremo:1": "2026-12-06",
+  "segnale:NZDUSD:estremo:1": "2026-12-06",
+  "segnale:AUDCAD:estremo:1": "2026-12-06",
+  "segnale:AUDUSD:estremo:1": "2026-12-06",
+  "segnale:EURCAD:estremo:1": "2026-12-06",
+  "segnale:EURUSD:estremo:1": "2026-12-06"
+ },
+ "ultimoCot": "2026-12-01",
+ "ultimoRiepilogo": null
+}
