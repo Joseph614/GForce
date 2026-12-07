@@ -2,7 +2,7 @@
  "zonas": {
   "divisas:EUR": "neutra",
   "divisas:GBP": "neutra",
-  "divisas:AUD": "neutra",
+  "divisas:AUD": "bassa",
   "divisas:NZD": "bassa",
   "divisas:CAD": "alta",
   "divisas:CHF": "neutra",
@@ -35,8 +35,11 @@
   "segnale:AUDUSD:estremo:1": "2026-12-06",
   "segnale:EURCAD:estremo:1": "2026-12-06",
   "segnale:EURUSD:estremo:1": "2026-12-06",
-  "zona:divisas:AUD:neutra": "2026-12-07"
+  "zona:divisas:AUD:neutra": "2026-12-07",
+  "zona:divisas:AUD:bassa": "2026-12-07",
+  "segnale:EURCAD:uscita:1": "2026-12-07",
+  "segnale:EURUSD:uscita:1": "2026-12-07"
  },
  "ultimoCot": "2026-12-01",
- "ultimoRiepilogo": null
+ "ultimoRiepilogo": "2026-12-07"
 }
