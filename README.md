@@ -1,45 +1,54 @@
-# GForce · Indicador de Fuerza
+# GForce · Indicatore di forza
 
-App personal (interfaz en italiano) que mide la fuerza de las 8 divisas principales, a partir de sus futuros frente al dólar,
-y de 9 activos (BTC, XAU, US100, SP500, JP225, BRENT, WHEAT, DAX, USD). Combina RSI, Momentum, MACD, posición en rango y COT report,
-con la escala de tu MetaTrader: Force ±1,8653 y Force 2.0 ±2,09.
+App personale che misura la forza delle 8 valute principali, partendo dai loro futures contro il dollaro,
+e di 9 asset (BTC, XAU, US100, SP500, JP225, BRENT, WHEAT, DAX, USD). Combina RSI, Momentum, MACD, posizione
+nel range e COT report, con la scala del tuo MetaTrader: Force ±1,8653 e Force 2.0 ±2,09.
 
-Señales basadas en evidencia: solo aparecen como "con ventaja" cuando, en los últimos 5 años, la misma situación terminó
-al menos un 55% de las veces en una dirección (mínimo 100 casos).
+I segnali sono basati sull'evidenza: compaiono come "con vantaggio" solo quando, negli ultimi 5 anni, la stessa
+situazione è finita almeno nel 55% dei casi in una direzione, con almeno 100 casi.
 
-## Uso en este PC (requiere Node.js)
+## Uso su questo PC (serve Node.js)
 
 ```powershell
-node motor/calcular.mjs     # descarga datos, recalcula y muestra las alertas sin enviarlas
-node servidor.mjs           # abre la app en http://localhost:8787
-node --test pruebas/        # pruebas del cálculo
+node motor/calcular.mjs     # scarica i dati, ricalcola e mostra gli avvisi senza inviarli
+node servidor.mjs           # apre l'app su http://localhost:8787
+node --test pruebas/        # test del calcolo
 ```
 
-## Funcionamiento 24/7 gratis (GitHub + Telegram)
+## Funzionamento 24/7 gratuito (GitHub + Telegram)
 
-`.github/workflows/motore.yml` corre cada 30 minutos en los servidores de GitHub con el PC apagado:
-recalcula, publica la app en GitHub Pages y manda las alertas por Telegram.
+`.github/workflows/motore.yml` gira ogni 30 minuti sui server di GitHub, anche con il PC spento:
+ricalcola, pubblica l'app su GitHub Pages e invia gli avvisi su Telegram.
 
-1. Crea un repositorio **público** en GitHub llamado `GForce` y sube esta carpeta.
-   `.gitignore` ya excluye el PDF, el screenshot y `.claude/`.
-2. En el repositorio: Settings → Pages → Source: **GitHub Actions**.
-3. Telegram: habla con **@BotFather**, envía `/newbot` y guarda el token. Escribe "ciao" a tu bot.
-4. En tu terminal, sin pegar el token en ningún chat:
+1. Il repository `GForce` deve essere **pubblico** (Pages gratuito). `.gitignore` esclude già il PDF,
+   lo screenshot e `.claude/`.
+2. **Settings → Pages → Source:** **GitHub Actions**.
+3. **Telegram:** su **@BotFather** invia `/newbot` e conserva il token. Poi scrivi "ciao" al tuo bot.
+4. Nel tuo terminale, senza incollare il token in nessuna chat:
    ```powershell
-   $env:TELEGRAM_TOKEN="EL_TOKEN"; node motor/telegram.mjs
+   $env:TELEGRAM_TOKEN="IL_TOKEN"; node motor/telegram.mjs
    ```
-   Muestra tu `chat_id`.
-5. Settings → Secrets and variables → Actions → crea `TELEGRAM_TOKEN` y `TELEGRAM_CHAT_ID`.
-6. Pestaña Actions → "Motore GForce" → Run workflow. La app queda en `https://TU_USUARIO.github.io/GForce/`.
-   En el teléfono: ábrela y elige "Añadir a pantalla de inicio".
+   Ti mostra il tuo `chat_id`.
+5. **Settings → Secrets and variables → Actions:** crea `TELEGRAM_TOKEN` e `TELEGRAM_CHAT_ID`.
+6. **Actions → "Motore GForce" → Run workflow.** L'app sarà su `https://TUO_UTENTE.github.io/GForce/`.
+   Sul telefono, aprila e scegli "Aggiungi a schermata Home".
 
-## Carpetas
-- `config/reglas.json`: **tu** archivo: mercados, colores, escalas, pesos, umbrales y alertas.
-- `motor/`: datos (`datos.mjs`), indicadores, Fuerza (`fuerza.mjs`), señales históricas (`oportunidades.mjs`),
-  alertas (`alertas.mjs`, `telegram.mjs`) y arranque (`calcular.mjs`).
-- `app/`: la app (`index.html`, instalable en el móvil) y los últimos resultados (`datos.js`, `datos.json`).
-- `estado/alertas.json`: memoria de las alertas ya enviadas (para no repetirlas).
-- `docs/`: análisis del video, arquitectura, metodología y [guía de traspaso](docs/03-traspaso.md).
-- `CLAUDE.md`: decisiones del proyecto para seguir trabajando con Claude Code.
+## Cartelle
+- `config/reglas.json`: il **tuo** file con mercati, colori, scale, pesi, soglie e avvisi.
+- `motor/`:
+  - `datos.mjs`: dati;
+  - indicatori;
+  - `fuerza.mjs`: forza;
+  - `oportunidades.mjs`: segnali storici;
+  - `alertas.mjs` e `telegram.mjs`: avvisi;
+  - `calcular.mjs`: avvio.
+- `app/`: l'app (`index.html`, installabile sul telefono) e gli ultimi risultati (`datos.js`, `datos.json`).
+- `estado/alertas.json`: memoria degli avvisi già inviati, per non ripeterli.
+- `docs/`:
+  - [diario del progetto](docs/00-diario-del-progetto.md);
+  - [analisi del video e architettura](docs/01-analisi-video-e-architettura.md);
+  - [indicatore e funzionamento 24/7](docs/02-indicatore-forza-e-funzionamento-24-7.md);
+  - [guida al passaggio](docs/03-passaggio.md).
+- `CLAUDE.md`: le decisioni del progetto, per continuare a lavorare con Claude Code.
 
-Herramienta de análisis personal: no es una recomendación de inversión.
+Strumento di analisi personale: non è un consiglio di investimento.
