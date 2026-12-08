@@ -39,6 +39,7 @@ recalcula, publica la app en GitHub Pages y manda las alertas por Telegram.
   alertas (`alertas.mjs`, `telegram.mjs`) y arranque (`calcular.mjs`).
 - `app/`: la app (`index.html`, instalable en el móvil) y los últimos resultados (`datos.js`, `datos.json`).
 - `estado/alertas.json`: memoria de las alertas ya enviadas (para no repetirlas).
-- `docs/`: análisis del video, arquitectura y metodología.
+- `docs/`: análisis del video, arquitectura, metodología y [guía de traspaso](docs/03-traspaso.md).
+- `CLAUDE.md`: decisiones del proyecto para seguir trabajando con Claude Code.
 
 Herramienta de análisis personal: no es una recomendación de inversión.
