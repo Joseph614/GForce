@@ -3,7 +3,7 @@
   "divisas:EUR": "neutra",
   "divisas:GBP": "neutra",
   "divisas:AUD": "bassa",
-  "divisas:NZD": "bassa",
+  "divisas:NZD": "neutra",
   "divisas:CAD": "alta",
   "divisas:CHF": "neutra",
   "divisas:JPY": "neutra",
@@ -20,8 +20,8 @@
  },
  "lider": {
   "divisas": {
-   "forte": "CAD",
-   "debole": "NZD"
+   "forte": "USD",
+   "debole": "AUD"
   },
   "activos": {
    "forte": "USD",
@@ -38,7 +38,10 @@
   "zona:divisas:AUD:neutra": "2026-12-07",
   "zona:divisas:AUD:bassa": "2026-12-07",
   "segnale:EURCAD:uscita:1": "2026-12-07",
-  "segnale:EURUSD:uscita:1": "2026-12-07"
+  "segnale:EURUSD:uscita:1": "2026-12-07",
+  "zona:divisas:NZD:neutra": "2026-12-08",
+  "lider:divisas:USD": "2026-12-08",
+  "ultimo:divisas:AUD": "2026-12-08"
  },
  "ultimoCot": "2026-12-01",
  "ultimoRiepilogo": "2026-12-07"
