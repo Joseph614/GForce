@@ -41,8 +41,10 @@
   "segnale:EURUSD:uscita:1": "2026-12-07",
   "zona:divisas:NZD:neutra": "2026-12-08",
   "lider:divisas:USD": "2026-12-08",
-  "ultimo:divisas:AUD": "2026-12-08"
+  "ultimo:divisas:AUD": "2026-12-08",
+  "segnale:USDCHF:estremo:-1": "2026-12-08",
+  "segnale:CADCHF:estremo:-1": "2026-12-08"
  },
  "ultimoCot": "2026-12-01",
- "ultimoRiepilogo": "2026-12-07"
+ "ultimoRiepilogo": "2026-12-08"
 }
