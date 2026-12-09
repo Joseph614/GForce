@@ -5,7 +5,7 @@
   "divisas:AUD": "bassa",
   "divisas:NZD": "neutra",
   "divisas:CAD": "alta",
-  "divisas:CHF": "neutra",
+  "divisas:CHF": "bassa",
   "divisas:JPY": "neutra",
   "divisas:USD": "alta",
   "activos:BTC": "bassa",
@@ -13,7 +13,7 @@
   "activos:US100": "neutra",
   "activos:SP500": "neutra",
   "activos:JP225": "neutra",
-  "activos:BRENT": "neutra",
+  "activos:BRENT": "bassa",
   "activos:WHEAT": "neutra",
   "activos:DAX": "neutra",
   "activos:USD": "alta"
@@ -45,8 +45,10 @@
   "segnale:USDCHF:estremo:-1": "2026-12-08",
   "segnale:CADCHF:estremo:-1": "2026-12-08",
   "segnale:NZDUSD:uscita:1": "2026-12-09",
-  "segnale:NZDCAD:uscita:1": "2026-12-09"
+  "segnale:NZDCAD:uscita:1": "2026-12-09",
+  "zona:divisas:CHF:bassa": "2026-12-09",
+  "zona:activos:BRENT:bassa": "2026-12-09"
  },
  "ultimoCot": "2026-12-01",
- "ultimoRiepilogo": "2026-12-08"
+ "ultimoRiepilogo": "2026-12-09"
 }
