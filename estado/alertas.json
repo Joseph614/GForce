@@ -31,8 +31,8 @@
  "inviati": {
   "segnale:NZDCAD:estremo:1": "2026-12-06",
   "segnale:NZDUSD:estremo:1": "2026-12-06",
-  "segnale:AUDCAD:estremo:1": "2026-12-06",
-  "segnale:AUDUSD:estremo:1": "2026-12-06",
+  "segnale:AUDCAD:estremo:1": "2026-12-09",
+  "segnale:AUDUSD:estremo:1": "2026-12-09",
   "segnale:EURCAD:estremo:1": "2026-12-06",
   "segnale:EURUSD:estremo:1": "2026-12-06",
   "zona:divisas:AUD:neutra": "2026-12-07",
@@ -43,7 +43,9 @@
   "lider:divisas:USD": "2026-12-08",
   "ultimo:divisas:AUD": "2026-12-08",
   "segnale:USDCHF:estremo:-1": "2026-12-08",
-  "segnale:CADCHF:estremo:-1": "2026-12-08"
+  "segnale:CADCHF:estremo:-1": "2026-12-08",
+  "segnale:NZDUSD:uscita:1": "2026-12-09",
+  "segnale:NZDCAD:uscita:1": "2026-12-09"
  },
  "ultimoCot": "2026-12-01",
  "ultimoRiepilogo": "2026-12-08"
