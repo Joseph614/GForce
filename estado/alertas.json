@@ -4,8 +4,8 @@
   "divisas:GBP": "neutra",
   "divisas:AUD": "bassa",
   "divisas:NZD": "neutra",
-  "divisas:CAD": "alta",
-  "divisas:CHF": "bassa",
+  "divisas:CAD": "neutra",
+  "divisas:CHF": "neutra",
   "divisas:JPY": "neutra",
   "divisas:USD": "alta",
   "activos:BTC": "bassa",
@@ -47,7 +47,11 @@
   "segnale:NZDUSD:uscita:1": "2026-12-09",
   "segnale:NZDCAD:uscita:1": "2026-12-09",
   "zona:divisas:CHF:bassa": "2026-12-09",
-  "zona:activos:BRENT:bassa": "2026-12-09"
+  "zona:activos:BRENT:bassa": "2026-12-09",
+  "zona:divisas:CAD:neutra": "2026-12-10",
+  "zona:divisas:CHF:neutra": "2026-12-10",
+  "segnale:AUDCAD:uscita:1": "2026-12-10",
+  "segnale:CADCHF:uscita:-1": "2026-12-10"
  },
  "ultimoCot": "2026-12-01",
  "ultimoRiepilogo": "2026-12-09"
