@@ -5,22 +5,22 @@
   "divisas:AUD": "bassa",
   "divisas:NZD": "neutra",
   "divisas:CAD": "neutra",
-  "divisas:CHF": "bassa",
+  "divisas:CHF": "neutra",
   "divisas:JPY": "neutra",
-  "divisas:USD": "alta",
+  "divisas:USD": "neutra",
   "activos:BTC": "bassa",
   "activos:XAU": "neutra",
   "activos:US100": "neutra",
-  "activos:SP500": "neutra",
+  "activos:SP500": "bassa",
   "activos:JP225": "neutra",
-  "activos:BRENT": "neutra",
+  "activos:BRENT": "bassa",
   "activos:WHEAT": "neutra",
   "activos:DAX": "neutra",
-  "activos:USD": "alta"
+  "activos:USD": "neutra"
  },
  "lider": {
   "divisas": {
-   "forte": "USD",
+   "forte": "JPY",
    "debole": "AUD"
   },
   "activos": {
@@ -47,14 +47,20 @@
   "segnale:NZDUSD:uscita:1": "2026-12-09",
   "segnale:NZDCAD:uscita:1": "2026-12-09",
   "zona:divisas:CHF:bassa": "2026-12-10",
-  "zona:activos:BRENT:bassa": "2026-12-09",
+  "zona:activos:BRENT:bassa": "2026-12-11",
   "zona:divisas:CAD:neutra": "2026-12-10",
-  "zona:divisas:CHF:neutra": "2026-12-10",
+  "zona:divisas:CHF:neutra": "2026-12-11",
   "segnale:AUDCAD:uscita:1": "2026-12-10",
   "segnale:CADCHF:uscita:-1": "2026-12-10",
   "zona:activos:BRENT:neutra": "2026-12-10",
-  "segnale:USD:estremo:-1": "2026-12-10"
+  "segnale:USD:estremo:-1": "2026-12-10",
+  "zona:divisas:USD:neutra": "2026-12-11",
+  "lider:divisas:JPY": "2026-12-11",
+  "zona:activos:SP500:bassa": "2026-12-11",
+  "zona:activos:USD:neutra": "2026-12-11",
+  "segnale:AUDUSD:uscita:1": "2026-12-11",
+  "segnale:USDCHF:uscita:-1": "2026-12-11"
  },
  "ultimoCot": "2026-12-01",
- "ultimoRiepilogo": "2026-12-10"
+ "ultimoRiepilogo": "2026-12-11"
 }
