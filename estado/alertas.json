@@ -20,7 +20,7 @@
  },
  "lider": {
   "divisas": {
-   "forte": "JPY",
+   "forte": "USD",
    "debole": "AUD"
   },
   "activos": {
@@ -40,7 +40,7 @@
   "segnale:EURCAD:uscita:1": "2026-12-07",
   "segnale:EURUSD:uscita:1": "2026-12-07",
   "zona:divisas:NZD:neutra": "2026-12-08",
-  "lider:divisas:USD": "2026-12-12",
+  "lider:divisas:USD": "2026-12-18",
   "ultimo:divisas:AUD": "2026-12-13",
   "segnale:USDCHF:estremo:-1": "2026-12-12",
   "segnale:CADCHF:estremo:-1": "2026-12-08",
@@ -73,5 +73,5 @@
   "zona:activos:DAX:neutra": "2026-12-18"
  },
  "ultimoCot": "2026-12-14",
- "ultimoRiepilogo": "2026-12-17"
+ "ultimoRiepilogo": "2026-12-18"
 }
