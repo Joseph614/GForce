@@ -8,7 +8,7 @@
   "divisas:CHF": "neutra",
   "divisas:JPY": "neutra",
   "divisas:USD": "neutra",
-  "activos:BTC": "bassa",
+  "activos:BTC": "neutra",
   "activos:XAU": "neutra",
   "activos:US100": "neutra",
   "activos:SP500": "neutra",
@@ -77,7 +77,8 @@
   "segnale:GBPUSD:estremo:1": "2026-12-19",
   "zona:divisas:GBP:neutra": "2026-12-20",
   "zona:divisas:EUR:neutra": "2026-12-20",
-  "lider:divisas:CAD": "2026-12-22"
+  "lider:divisas:CAD": "2026-12-22",
+  "zona:activos:BTC:neutra": "2026-12-22"
  },
  "ultimoCot": "2026-12-16",
  "ultimoRiepilogo": "2026-12-22"
