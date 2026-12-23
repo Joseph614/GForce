@@ -7,7 +7,7 @@
   "divisas:CAD": "alta",
   "divisas:CHF": "neutra",
   "divisas:JPY": "neutra",
-  "divisas:USD": "neutra",
+  "divisas:USD": "alta",
   "activos:BTC": "bassa",
   "activos:XAU": "neutra",
   "activos:US100": "neutra",
@@ -32,7 +32,7 @@
   "segnale:NZDUSD:estremo:1": "2026-12-10",
   "segnale:AUDCAD:estremo:1": "2026-12-15",
   "segnale:AUDUSD:estremo:1": "2026-12-18",
-  "segnale:EURUSD:estremo:1": "2026-12-19",
+  "segnale:EURUSD:estremo:1": "2026-12-23",
   "zona:divisas:AUD:neutra": "2026-12-21",
   "zona:divisas:AUD:bassa": "2026-12-21",
   "segnale:EURUSD:uscita:1": "2026-12-21",
@@ -57,7 +57,7 @@
   "zona:activos:USD:neutra": "2026-12-11",
   "segnale:AUDUSD:uscita:1": "2026-12-18",
   "segnale:USDCHF:uscita:-1": "2026-12-14",
-  "zona:divisas:USD:alta": "2026-12-22",
+  "zona:divisas:USD:alta": "2026-12-23",
   "zona:activos:SP500:neutra": "2026-12-16",
   "zona:activos:USD:alta": "2026-12-12",
   "segnale:BTC:estremo:1": "2026-12-21",
@@ -80,7 +80,8 @@
   "zona:activos:BTC:neutra": "2026-12-22",
   "zona:divisas:CAD:alta": "2026-12-23",
   "zona:activos:BTC:bassa": "2026-12-23",
-  "segnale:EURCAD:estremo:1": "2026-12-23"
+  "segnale:EURCAD:estremo:1": "2026-12-23",
+  "segnale:GBPCAD:estremo:1": "2026-12-23"
  },
  "ultimoCot": "2026-12-16",
  "ultimoRiepilogo": "2026-12-23"
